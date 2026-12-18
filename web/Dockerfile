@@ -22,6 +22,7 @@ COPY --from=build /repo/sample-data ./sample-data
 WORKDIR /repo/web
 COPY --from=build /repo/web/node_modules ./node_modules
 COPY --from=build /repo/web/.next ./.next
+COPY --from=build /repo/web/public ./public
 COPY --from=build /repo/web/package.json ./
 COPY --from=build /repo/web/next.config.ts ./
 RUN ln -s /repo/web/node_modules /repo/node_modules
@@ -32,6 +33,6 @@ VOLUME ["/data"]
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s \
-  CMD node -e "fetch('http://localhost:3000/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:'+(process.env.PORT||3000)+'/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["npx", "next", "start"]
+CMD ["node", "node_modules/next/dist/bin/next", "start", "-H", "0.0.0.0"]
