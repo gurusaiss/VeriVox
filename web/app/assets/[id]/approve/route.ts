@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity } from "../../../../lib/auth.ts";
 import { getService } from "../../../../lib/singletons.ts";
 import { AuthorizationError, NotFoundError } from "../../../../../src/services/lecture-service.ts";
-import { forbidResponse, htmlError, isError } from "../../../../lib/http.ts";
+import { forbidResponse, htmlError, isError, publicUrl } from "../../../../lib/http.ts";
 
 export async function POST(
   req: NextRequest,
@@ -16,7 +16,7 @@ export async function POST(
   try {
     const approved = await service.approveAsset(identity!.institutionId, assetId, identity);
     return NextResponse.redirect(
-      new URL(`/lectures/${encodeURIComponent(approved.lectureId)}/review`, req.url),
+      publicUrl(req, `/lectures/${encodeURIComponent(approved.lectureId)}/review`),
       { status: 303 },
     );
   } catch (e) {

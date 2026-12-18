@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getSessions, getLoginLimiter, getEmailLimiter } from "./singletons.ts";
 import { COOKIE_NAME, type Identity } from "../../src/auth/session.ts";
 import { config } from "../../src/config.ts";
+import { publicUrl } from "./http.ts";
 
 /**
  * `X-Forwarded-For` is set by the CLIENT unless a trusted reverse proxy
@@ -24,7 +25,7 @@ export function tooManyAttempts(req: NextRequest, account?: string): boolean {
 
 /** Redirect (303) to `path`, optionally with a query string. */
 export function redirectTo(req: NextRequest, path: string, params?: Record<string, string>): NextResponse {
-  const url = new URL(path, req.url);
+  const url = publicUrl(req, path);
   for (const [k, v] of Object.entries(params ?? {})) if (v) url.searchParams.set(k, v);
   return NextResponse.redirect(url, { status: 303 });
 }

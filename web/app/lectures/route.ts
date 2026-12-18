@@ -3,7 +3,7 @@ import { getIdentity, hasRole } from "../../lib/auth.ts";
 import { getService } from "../../lib/singletons.ts";
 import { isValidLectureId } from "../../../src/web/lecture-id.ts";
 import { ConflictError } from "../../../src/services/lecture-service.ts";
-import { htmlError, escapeHtml, isError } from "../../lib/http.ts";
+import { htmlError, escapeHtml, isError, publicUrl } from "../../lib/http.ts";
 import {
   mediaPathFor,
   saveMedia,
@@ -104,5 +104,5 @@ export async function POST(req: NextRequest) {
   if (media) await saveMedia(mediaRef, media);
   else if (text !== null) await saveText(mediaRef, text);
 
-  return NextResponse.redirect(new URL("/", req.url), { status: 303 });
+  return NextResponse.redirect(publicUrl(req, "/"), { status: 303 });
 }

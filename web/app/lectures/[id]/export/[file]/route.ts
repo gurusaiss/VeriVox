@@ -11,7 +11,7 @@ import {
   transcriptToText,
 } from "../../../../../../src/export/exporters.ts";
 import type { RevisionNotes, Quiz, Flashcard, ActionsAndDecisions } from "../../../../../../src/types.ts";
-import { htmlError, isError, escapeHtml } from "../../../../../lib/http.ts";
+import { htmlError, isError, escapeHtml, publicUrl } from "../../../../../lib/http.ts";
 import { config } from "../../../../../../src/config.ts";
 import { slidesFromNotes } from "../../../../../lib/slides.ts";
 import { buildPptx } from "../../../../../lib/pptx.ts";
@@ -21,7 +21,7 @@ export async function GET(
   { params }: { params: Promise<{ id: string; file: string }> },
 ) {
   const identity = await getIdentity();
-  if (!identity) return NextResponse.redirect(new URL("/login", req.url), { status: 303 });
+  if (!identity) return NextResponse.redirect(publicUrl(req, "/login"), { status: 303 });
   const { id: lectureId, file } = await params;
   let approved;
   try {

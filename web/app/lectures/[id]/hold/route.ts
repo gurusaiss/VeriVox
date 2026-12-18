@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity } from "../../../../lib/auth.ts";
 import { getService } from "../../../../lib/singletons.ts";
-import { forbidResponse, htmlError, escapeHtml, isError } from "../../../../lib/http.ts";
+import { forbidResponse, htmlError, escapeHtml, isError, publicUrl } from "../../../../lib/http.ts";
 
 /** Place or release a legal hold. The service decides who may; this maps its errors to pages. */
 export async function POST(req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
@@ -31,7 +31,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     throw e;
   }
   return NextResponse.redirect(
-    new URL(`/lectures/${encodeURIComponent(lectureId)}/review?hold=${action === "place" ? "placed" : "released"}`, req.url),
+    publicUrl(req, `/lectures/${encodeURIComponent(lectureId)}/review?hold=${action === "place" ? "placed" : "released"}`),
     { status: 303 },
   );
 }

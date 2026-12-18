@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity } from "../../../lib/auth.ts";
 import { getService } from "../../../lib/singletons.ts";
-import { forbidResponse, htmlError, escapeHtml, isError } from "../../../lib/http.ts";
+import { forbidResponse, htmlError, escapeHtml, isError, publicUrl } from "../../../lib/http.ts";
 
 /** Assign / complete / reopen one action item. The service decides who may; this maps its errors to pages. */
 export async function POST(req: NextRequest) {
@@ -26,5 +26,5 @@ export async function POST(req: NextRequest) {
     if (isError(e, "ValidationError")) return htmlError(400, `<h1>Can't do that</h1><div class="notice">${escapeHtml(e.message)}</div>${back}`);
     throw e;
   }
-  return NextResponse.redirect(new URL(`/actions#item-${encodeURIComponent(lectureId)}-${index}`, req.url), { status: 303 });
+  return NextResponse.redirect(publicUrl(req, `/actions#item-${encodeURIComponent(lectureId)}-${index}`), { status: 303 });
 }

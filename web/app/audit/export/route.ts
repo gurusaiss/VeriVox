@@ -2,12 +2,12 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity, hasRole } from "../../../lib/auth.ts";
 import { getService } from "../../../lib/singletons.ts";
 import { auditToCsv, auditToJson } from "../../../../src/export/exporters.ts";
-import { forbidResponse, isError } from "../../../lib/http.ts";
+import { forbidResponse, isError, publicUrl } from "../../../lib/http.ts";
 
 /** Audit trail download for auditors: CSV or JSON, with the tamper-check verdict and per-event hashes. */
 export async function GET(req: NextRequest) {
   const identity = await getIdentity();
-  if (!identity) return NextResponse.redirect(new URL("/login", req.url), { status: 303 });
+  if (!identity) return NextResponse.redirect(publicUrl(req, "/login"), { status: 303 });
   if (!hasRole(identity, ["admin", "auditor"])) return forbidResponse();
 
   const format = new URL(req.url).searchParams.get("format") === "json" ? "json" : "csv";

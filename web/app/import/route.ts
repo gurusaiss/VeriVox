@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity, hasRole } from "../../lib/auth.ts";
 import { getRepo, getService, getCapture, CAPTURE_EXTERNAL_ID } from "../../lib/singletons.ts";
-import { forbidResponse, htmlError, escapeHtml } from "../../lib/http.ts";
+import { forbidResponse, htmlError, escapeHtml, publicUrl } from "../../lib/http.ts";
 
 export async function POST(req: NextRequest) {
   const identity = await getIdentity();
@@ -25,5 +25,5 @@ export async function POST(req: NextRequest) {
       `<h1>Import failed</h1><div class="notice">${escapeHtml(detail)}</div><p><a href="/">← Dashboard</a></p>`,
     );
   }
-  return NextResponse.redirect(new URL("/", req.url), { status: 303 });
+  return NextResponse.redirect(publicUrl(req, "/"), { status: 303 });
 }

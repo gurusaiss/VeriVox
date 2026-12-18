@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity } from "../../../../lib/auth.ts";
 import { getService } from "../../../../lib/singletons.ts";
 import { AuthorizationError, NotFoundError } from "../../../../../src/services/lecture-service.ts";
-import { forbidResponse, htmlError, escapeHtml, isError } from "../../../../lib/http.ts";
+import { forbidResponse, htmlError, escapeHtml, isError, publicUrl } from "../../../../lib/http.ts";
 
 export async function POST(
   req: NextRequest,
@@ -22,5 +22,5 @@ export async function POST(
     }
     throw e;
   }
-  return NextResponse.redirect(new URL("/", req.url), { status: 303 });
+  return NextResponse.redirect(publicUrl(req, "/"), { status: 303 });
 }

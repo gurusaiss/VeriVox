@@ -4,11 +4,12 @@ import { getSessions } from "../../../lib/singletons.ts";
 import { COOKIE_NAME } from "../../../lib/auth.ts";
 import { config } from "../../../../src/config.ts";
 import { setCourseCookie } from "../../../lib/course-cookie.ts";
+import { publicUrl } from "../../../lib/http.ts";
 
 export async function POST(req: NextRequest) {
   const jar = await cookies();
   getSessions().destroy(jar.get(COOKIE_NAME)?.value);
-  const res = NextResponse.redirect(new URL("/login", req.url), { status: 303 });
+  const res = NextResponse.redirect(publicUrl(req, "/login"), { status: 303 });
   res.cookies.set(COOKIE_NAME, "", {
     httpOnly: true,
     path: "/",

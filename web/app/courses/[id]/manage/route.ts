@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity } from "../../../../lib/auth.ts";
 import { getService } from "../../../../lib/singletons.ts";
-import { forbidResponse, htmlError } from "../../../../lib/http.ts";
+import { forbidResponse, htmlError, publicUrl } from "../../../../lib/http.ts";
 import { courseErrorResponse } from "../../../../lib/course-errors.ts";
 
 /** Edit / archive / restore / replace the join code / remove a person. The service decides who may do each. */
@@ -32,5 +32,5 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
     if (r) return r;
     throw e;
   }
-  return NextResponse.redirect(new URL(`${back}?done=${encodeURIComponent(intent)}`, req.url), { status: 303 });
+  return NextResponse.redirect(publicUrl(req, `${back}?done=${encodeURIComponent(intent)}`), { status: 303 });
 }

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity, hasRole } from "../../../../lib/auth.ts";
 import { getRepo, getService, getLms, LMS_COURSE_ID } from "../../../../lib/singletons.ts";
-import { forbidResponse, htmlError } from "../../../../lib/http.ts";
+import { forbidResponse, htmlError, publicUrl } from "../../../../lib/http.ts";
 
 export async function POST(
   req: NextRequest,
@@ -28,7 +28,7 @@ export async function POST(
   // Redirect back to the review page with a query-string notice — the page
   // reads it and renders the same "Published N asset(s)" message the
   // original hand-rolled server returned inline.
-  const url = new URL(`/lectures/${encodeURIComponent(lectureId)}/review`, req.url);
+  const url = publicUrl(req, `/lectures/${encodeURIComponent(lectureId)}/review`);
   url.searchParams.set("published", String(count));
   url.searchParams.set("total", String(lms.published?.length ?? count));
   return NextResponse.redirect(url, { status: 303 });

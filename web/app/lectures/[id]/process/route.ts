@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity, hasRole } from "../../../../lib/auth.ts";
 import { getService } from "../../../../lib/singletons.ts";
 import { ComplianceError, ConflictError, NotFoundError } from "../../../../../src/services/lecture-service.ts";
-import { forbidResponse, htmlError, escapeHtml, isError } from "../../../../lib/http.ts";
+import { forbidResponse, htmlError, escapeHtml, isError, publicUrl } from "../../../../lib/http.ts";
 
 export async function POST(
   req: NextRequest,
@@ -46,7 +46,7 @@ export async function POST(
 
   // Nothing to review yet — the job just started. Back to the dashboard,
   // which shows the lecture as "processing" and refreshes itself.
-  return NextResponse.redirect(new URL(`/?queued=${encodeURIComponent(lectureId)}`, req.url), {
+  return NextResponse.redirect(publicUrl(req, `/?queued=${encodeURIComponent(lectureId)}`), {
     status: 303,
   });
 }
