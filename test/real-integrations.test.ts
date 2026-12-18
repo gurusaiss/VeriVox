@@ -171,7 +171,7 @@ test("Canvas: PUTs a stable-slug page with a Bearer token, so re-publishing upda
   assert.equal(n, 1);
   assert.equal(calls.length, 1);
   assert.equal(calls[0]!.init?.method, "PUT");
-  assert.equal(calls[0]!.url, "https://school.instructure.com/api/v1/courses/12345/pages/meetiq-cs101-week-1-notes");
+  assert.equal(calls[0]!.url, "https://school.instructure.com/api/v1/courses/12345/pages/VeriVox-cs101-week-1-notes");
   assert.equal((calls[0]!.init?.headers as Record<string, string>).authorization, "Bearer canvas-token");
   const form = calls[0]!.init!.body as URLSearchParams;
   assert.equal(form.get("wiki_page[title]"), NOTES.title);

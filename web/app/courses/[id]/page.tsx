@@ -5,7 +5,7 @@ import { groupNoun } from "../../../lib/features.ts";
 import { formatJoinCode } from "../../../../src/auth/accounts.ts";
 import { CopyCode } from "../../../components/CopyCode.tsx";
 
-export const metadata = { title: "Manage course · MeetIQ" };
+export const metadata = { title: "Manage course · VeriVox" };
 
 export default async function ManageCoursePage({
   params,

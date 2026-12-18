@@ -2,7 +2,7 @@
 # Set GROQ_API_KEY in the Render dashboard (it is not stored in this file).
 services:
   - type: web
-    name: meetiq
+    name: VeriVox
     runtime: docker
     dockerfilePath: ./web/Dockerfile
     dockerContext: .
@@ -27,6 +27,6 @@ services:
       - key: DEMO_LOGIN
         value: "0"
     # disk:
-    #   name: meetiq-data
+    #   name: VeriVox-data
     #   mountPath: /data
     #   sizeGB: 1

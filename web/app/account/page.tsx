@@ -3,7 +3,7 @@ import { getIdentity } from "../../lib/auth.ts";
 import { getRepo } from "../../lib/singletons.ts";
 import { getSectorRole } from "../../../src/auth/sectors.ts";
 
-export const metadata = { title: "Account · MeetIQ" };
+export const metadata = { title: "Account · VeriVox" };
 
 export default async function AccountPage({
   searchParams,

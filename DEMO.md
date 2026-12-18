@@ -1,4 +1,4 @@
-# MeetIQ demo script
+# VeriVox demo script
 
 ## Before you present (do this 30 min earlier)
 1. Open the deployed site once so a free Render instance is awake.

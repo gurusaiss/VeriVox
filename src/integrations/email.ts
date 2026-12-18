@@ -39,7 +39,7 @@ class UnimplementedEmailProvider implements EmailProvider {
 
 export interface ResendCredentials {
   apiKey: string;
-  /** A verified sender, e.g. "MeetIQ <noreply@yourdomain.com>". */
+  /** A verified sender, e.g. "VeriVox <noreply@yourdomain.com>". */
   from: string;
 }
 

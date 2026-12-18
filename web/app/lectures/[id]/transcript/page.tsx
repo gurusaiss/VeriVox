@@ -5,7 +5,7 @@ import { isError } from "../../../../lib/http.ts";
 import { config } from "../../../../../src/config.ts";
 import { GroundingBadge } from "../../../../components/GroundingBadge.tsx";
 
-export const metadata = { title: "Transcript · MeetIQ" };
+export const metadata = { title: "Transcript · VeriVox" };
 
 function clock(sec: number): string {
   const h = Math.floor(sec / 3600);

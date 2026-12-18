@@ -1,4 +1,4 @@
-# MeetIQ — Next.js presentation layer.
+# VeriVox — Next.js presentation layer.
 # Debian-based image (not alpine): the local embedding model runs on
 # onnxruntime, which has no musl build.
 FROM node:24-slim AS build

@@ -3,7 +3,7 @@ import { getIdentity, hasRole } from "../../../../lib/auth.ts";
 import { getRepo, getService, getLms } from "../../../../lib/singletons.ts";
 import { AssetPanel } from "../../../../components/AssetPanel.tsx";
 
-export const metadata = { title: "Review · MeetIQ" };
+export const metadata = { title: "Review · VeriVox" };
 
 export default async function ReviewPage({
   params,

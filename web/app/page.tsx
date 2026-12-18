@@ -11,7 +11,7 @@ import { ProcessForm } from "../components/ProcessButton.tsx";
 import { LectureStatusBadge } from "../components/Badge.tsx";
 import { AutoRefresh } from "../components/AutoRefresh.tsx";
 
-export const metadata = { title: "Workspace · MeetIQ" };
+export const metadata = { title: "Workspace · VeriVox" };
 
 const ADMIN_HREF: Record<string, string> = { approvals: "/approvals", audit: "/audit", team: "/team" };
 

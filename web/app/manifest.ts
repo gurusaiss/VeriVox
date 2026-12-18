@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "MeetIQ — verified notes from every recording",
-    short_name: "MeetIQ",
+    name: "VeriVox — verified notes from every recording",
+    short_name: "VeriVox",
     description: "Record or upload a lecture or meeting and get verified, searchable notes.",
     id: "/",
     start_url: "/",

@@ -1,4 +1,4 @@
-export const metadata = { title: "Forgot password · MeetIQ" };
+export const metadata = { title: "Forgot password · VeriVox" };
 
 export default async function ForgotPasswordPage({ searchParams }: { searchParams: Promise<{ sent?: string }> }) {
   const { sent } = await searchParams;

@@ -5,7 +5,7 @@ import { toolHref } from "../../lib/features.ts";
 import { GroundingBadge } from "../../components/GroundingBadge.tsx";
 import type { TrackedAction } from "../../../src/services/lecture-service.ts";
 
-export const metadata = { title: "Action tracker · MeetIQ" };
+export const metadata = { title: "Action tracker · VeriVox" };
 
 function Item({ t, canManage, nameOf }: { t: TrackedAction; canManage: boolean; nameOf: (id: string) => string }) {
   const href = toolHref("actions", t.lectureId, canManage);

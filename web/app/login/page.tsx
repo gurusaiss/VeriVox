@@ -3,7 +3,7 @@ import { getIdentity } from "../../lib/auth.ts";
 import { config } from "../../../src/config.ts";
 import { SECTORS } from "../../../src/auth/sectors.ts";
 
-export const metadata = { title: "Sign in · MeetIQ" };
+export const metadata = { title: "Sign in · VeriVox" };
 
 const DEMO_ROLES = [
   { value: "faculty", title: "Faculty", desc: "Record, review, approve" },
@@ -31,7 +31,7 @@ export default async function LoginPage({
             Every line traced back to <em>what was actually said.</em>
           </h1>
           <p className="sub">
-            Record a meeting or paste some text. MeetIQ drafts notes, flashcards, a quiz, a flowchart and
+            Record a meeting or paste some text. VeriVox drafts notes, flashcards, a quiz, a flowchart and
             slides, then throws away anything it can&apos;t find in the transcript.
           </p>
           <ol className="proof">

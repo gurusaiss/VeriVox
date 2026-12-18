@@ -164,12 +164,12 @@ test("Resend: posts the message with a Bearer token; a rejection throws", async 
     calls.push({ url: String(url), init });
     return { ok: true, status: 200, text: async () => "" } as Response;
   }) as typeof fetch;
-  const provider = new ResendEmailProvider({ apiKey: "k", from: "MeetIQ <a@b.test>" }, fetchImpl);
+  const provider = new ResendEmailProvider({ apiKey: "k", from: "VeriVox <a@b.test>" }, fetchImpl);
   await provider.send({ to: "x@y.test", subject: "Hi", text: "Body" });
   assert.equal(calls[0]!.url, "https://api.resend.com/emails");
   assert.equal((calls[0]!.init?.headers as Record<string, string>).authorization, "Bearer k");
   const body = JSON.parse(calls[0]!.init!.body as string);
-  assert.deepEqual(body, { from: "MeetIQ <a@b.test>", to: ["x@y.test"], subject: "Hi", text: "Body" });
+  assert.deepEqual(body, { from: "VeriVox <a@b.test>", to: ["x@y.test"], subject: "Hi", text: "Body" });
 
   const failing = (async () => ({ ok: false, status: 422, text: async () => "bad address" })) as unknown as typeof fetch;
   const bad = new ResendEmailProvider({ apiKey: "k", from: "a@b.test" }, failing);

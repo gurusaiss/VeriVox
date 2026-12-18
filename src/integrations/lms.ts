@@ -83,7 +83,7 @@ export class SlackLmsConnector implements LmsConnector {
     let count = 0;
     for (const item of items) {
       const body = item.body.length > SLACK_BODY_LIMIT
-        ? `${item.body.slice(0, SLACK_BODY_LIMIT)}\n…(truncated — see MeetIQ for the full item)`
+        ? `${item.body.slice(0, SLACK_BODY_LIMIT)}\n…(truncated — see VeriVox for the full item)`
         : item.body;
       const res = await this.fetchImpl(this.creds.webhookUrl, {
         method: "POST",
@@ -154,10 +154,10 @@ export function markdownToHtml(md: string): string {
   return out.join("\n");
 }
 
-/** "my lecture_1" → "meetiq-my-lecture-1-notes": a stable page slug so re-publishing updates in place. */
+/** "my lecture_1" → "VeriVox-my-lecture-1-notes": a stable page slug so re-publishing updates in place. */
 function canvasSlug(item: LmsItem): string {
   const clean = `${item.lectureId}-${item.type}`.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-  return `meetiq-${clean}`;
+  return `VeriVox-${clean}`;
 }
 
 /**

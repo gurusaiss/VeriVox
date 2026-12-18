@@ -4,7 +4,7 @@ import { getRepo } from "../../../../lib/singletons.ts";
 import { releasedAssetsOr404 } from "../../../../lib/lectures.ts";
 import { AssetPanel } from "../../../../components/AssetPanel.tsx";
 
-export const metadata = { title: "Notes · MeetIQ" };
+export const metadata = { title: "Notes · VeriVox" };
 
 export default async function StudentPage({ params }: { params: Promise<{ id: string }> }) {
   const identity = await getIdentity();

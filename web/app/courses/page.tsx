@@ -3,7 +3,7 @@ import { getIdentity, hasRole } from "../../lib/auth.ts";
 import { getService } from "../../lib/singletons.ts";
 import { groupNoun } from "../../lib/features.ts";
 
-export const metadata = { title: "Courses · MeetIQ" };
+export const metadata = { title: "Courses · VeriVox" };
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 

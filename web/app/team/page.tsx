@@ -4,7 +4,7 @@ import { getAccounts } from "../../lib/singletons.ts";
 import { formatJoinCode } from "../../../src/auth/accounts.ts";
 import { CopyCode } from "../../components/CopyCode.tsx";
 
-export const metadata = { title: "Team · MeetIQ" };
+export const metadata = { title: "Team · VeriVox" };
 
 export default async function TeamPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   const { error } = await searchParams;

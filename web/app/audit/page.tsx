@@ -2,7 +2,7 @@ import { redirect, forbidden } from "next/navigation";
 import { getIdentity, hasRole } from "../../lib/auth.ts";
 import { getRepo, getService } from "../../lib/singletons.ts";
 
-export const metadata = { title: "Audit trail · MeetIQ" };
+export const metadata = { title: "Audit trail · VeriVox" };
 
 export default async function AuditPage({
   searchParams,

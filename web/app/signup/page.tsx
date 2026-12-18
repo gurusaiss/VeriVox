@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getIdentity } from "../../lib/auth.ts";
 import { SECTORS } from "../../../src/auth/sectors.ts";
 
-export const metadata = { title: "Create your account · MeetIQ" };
+export const metadata = { title: "Create your account · VeriVox" };
 
 export default async function SignupPage({
   searchParams,

@@ -1,4 +1,4 @@
-# MeetIQ.
+# VeriVox.
 
 > AI that turns any recorded meeting, lecture, or gathering into a searchable,
 > verified knowledge base.
@@ -17,7 +17,7 @@ generic chatbot to summarize a transcript and it will confidently state
 things that were never actually said, with no way to tell which parts are
 real and which are invented.
 
-MeetIQ is built around one rule instead: **every generated statement must
+VeriVox is built around one rule instead: **every generated statement must
 cite the exact transcript moment it came from, and that citation is checked
 in code, not just requested in a prompt.** If a statement can't be tied to a
 real moment in the recording, it doesn't ship.

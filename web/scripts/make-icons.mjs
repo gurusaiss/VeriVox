@@ -1,4 +1,4 @@
-// Rasterises the MeetIQ mark (same geometry as app/icon.svg) to PNGs with no dependencies.
+// Rasterises the VeriVox mark (same geometry as app/icon.svg) to PNGs with no dependencies.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
 

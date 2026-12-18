@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MeetIQ Master Overview</title>
+<title>VeriVox Master Overview</title>
 <style>
 :root{
   --bg:#f6f5f2; --panel:#ffffff; --ink:#1a1c22; --muted:#5c6270;
@@ -123,7 +123,7 @@ tbody td.have{color:var(--ok);font-weight:600}
 <div class="wrap">
 
   <header>
-    <h1>MeetIQ — Master Overview</h1>
+    <h1>VeriVox — Master Overview</h1>
     <p>Turns any recorded voice — a lecture, a meeting, a gathering, anyone, anywhere — into verified, adaptive study material. Every generated fact traces back to something actually said, or it's deleted before you ever see it.</p>
   </header>
   <nav class="toc">
@@ -264,13 +264,13 @@ tbody td.have{color:var(--ok);font-weight:600}
   <section id="platforms">
     <div class="section-head"><h2>Vs. Existing Platforms</h2><div class="rule"></div></div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Platform</th><th>What They Offer</th><th>What's Missing (vs. MeetIQ)</th></tr></thead>
+      <thead><tr><th>Platform</th><th>What They Offer</th><th>What's Missing (vs. VeriVox)</th></tr></thead>
       <tbody>
         <tr><td>Mindgrasp</td><td>Record/upload lectures, auto notes, flashcards, quizzes, AI tutor</td><td class="gap">No confidence score, no verification of any kind, anywhere on the product</td></tr>
         <tr><td>NotebookLM</td><td>Takes Drive/PDF/YouTube/audio/images, cites timestamps, makes flashcards &amp; quizzes</td><td class="gap">Citations exist, but nothing is ever dropped for being unverifiable — no trust score per item</td></tr>
         <tr><td>Otter.ai / Fireflies / Fathom / Granola</td><td>Meeting recording, transcription, summaries, some enterprise/admin controls</td><td class="gap">No study-material generation, no grounding verification, no faculty-approval workflow</td></tr>
         <tr><td>Google Meet (Gemini "Take Notes for Me")</td><td>Free, bundled, real-time transcription + summary with clickable timestamps</td><td class="gap">Only works inside a live Meet call — can't touch in-person lectures or uploaded recordings; no confidence scoring</td></tr>
-        <tr><td><b>MeetIQ</b></td><td colspan="2" class="have">Confidence-scored, cross-referenced (lecture + source book), adaptive, institution-ready, and works on any recorded voice — not just Meet calls</td></tr>
+        <tr><td><b>VeriVox</b></td><td colspan="2" class="have">Confidence-scored, cross-referenced (lecture + source book), adaptive, institution-ready, and works on any recorded voice — not just Meet calls</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -279,13 +279,13 @@ tbody td.have{color:var(--ok);font-weight:600}
   <section id="papers">
     <div class="section-head"><h2>Vs. Existing Research</h2><div class="rule"></div></div>
     <div class="table-wrap"><table>
-      <thead><tr><th>Paper</th><th>What It Does</th><th>What's Unique to MeetIQ</th></tr></thead>
+      <thead><tr><th>Paper</th><th>What It Does</th><th>What's Unique to VeriVox</th></tr></thead>
       <tbody>
         <tr><td>Meetalk<span class="src">ACL KnowLLM 2025</span></td><td>Flags uncertain meeting-summary lines via model disagreement</td><td class="gap">No ASR confidence used, no flashcards/quiz, no citations</td></tr>
         <tr><td>Re-FRAME / SCOPE<span class="src">EMNLP 2025</span></td><td>Reduces hallucination in meeting summaries by 2 of 5 points</td><td class="gap">Summaries only — no per-item score, no study material</td></tr>
         <tr><td>HalluGuard / VeriCite<span class="src">ACL Findings / SIGIR-AP 2025-26</span></td><td>Verifies citations for generic RAG-generated text</td><td class="gap">Not audio-specific, no ASR confidence carried through</td></tr>
         <tr><td>Multimodal Lecture KG<span class="src">arXiv 2608.03161</span></td><td>Combines ASR + OCR confidence into a validated knowledge graph</td><td class="gap">Builds an internal graph, not visible study material or a per-item trust score</td></tr>
-        <tr><td><b>MeetIQ</b></td><td colspan="2" class="have">Carries confidence from voice transcription through to a visible, per-item trust score on flashcards/quiz — tied to an adaptive mastery loop with animated re-explanation</td></tr>
+        <tr><td><b>VeriVox</b></td><td colspan="2" class="have">Carries confidence from voice transcription through to a visible, per-item trust score on flashcards/quiz — tied to an adaptive mastery loop with animated re-explanation</td></tr>
       </tbody>
     </table></div>
   </section>

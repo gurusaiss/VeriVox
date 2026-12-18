@@ -132,8 +132,8 @@ export class AccountService {
       "verify_email",
       VERIFY_TOKEN_TTL_MS,
       "/verify-email",
-      "Verify your email — MeetIQ",
-      (link) => `Hi ${user.name},\n\nConfirm this is your email address:\n\n${link}\n\nThis link works for 48 hours. If you didn't create a MeetIQ account, ignore this message.`,
+      "Verify your email — VeriVox",
+      (link) => `Hi ${user.name},\n\nConfirm this is your email address:\n\n${link}\n\nThis link works for 48 hours. If you didn't create a VeriVox account, ignore this message.`,
     );
   }
 
@@ -279,7 +279,7 @@ export class AccountService {
       "reset_password",
       RESET_TOKEN_TTL_MS,
       "/reset-password",
-      "Reset your password — MeetIQ",
+      "Reset your password — VeriVox",
       (link) => `Hi ${user.name},\n\nSomeone asked to reset the password on this account. If that was you:\n\n${link}\n\nThis link works for 30 minutes and can be used once. If it wasn't you, ignore this message — your password hasn't changed.`,
     );
   }

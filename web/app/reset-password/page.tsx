@@ -1,4 +1,4 @@
-export const metadata = { title: "Reset password · MeetIQ" };
+export const metadata = { title: "Reset password · VeriVox" };
 
 export default async function ResetPasswordPage({
   searchParams,

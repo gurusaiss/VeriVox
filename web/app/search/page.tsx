@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { getIdentity } from "../../lib/auth.ts";
 import { getService } from "../../lib/singletons.ts";
 
-export const metadata = { title: "Search · MeetIQ" };
+export const metadata = { title: "Search · VeriVox" };
 
 function mmss(sec: number): string {
   const m = Math.floor(sec / 60);

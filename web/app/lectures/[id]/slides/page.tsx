@@ -5,7 +5,7 @@ import { releasedAssetsOr404 } from "../../../../lib/lectures.ts";
 import { slidesFromNotes } from "../../../../lib/slides.ts";
 import type { RevisionNotes } from "../../../../../src/types.ts";
 
-export const metadata = { title: "Slides · MeetIQ" };
+export const metadata = { title: "Slides · VeriVox" };
 
 export default async function SlidesPage({ params }: { params: Promise<{ id: string }> }) {
   const identity = await getIdentity();

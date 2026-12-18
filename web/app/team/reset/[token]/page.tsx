@@ -3,7 +3,7 @@ import { getIdentity } from "../../../../lib/auth.ts";
 import { takeFlash } from "../../../../lib/flash.ts";
 import { CopyCode } from "../../../../components/CopyCode.tsx";
 
-export const metadata = { title: "Temporary password · MeetIQ" };
+export const metadata = { title: "Temporary password · VeriVox" };
 
 export default async function ResetResult({ params }: { params: Promise<{ token: string }> }) {
   const identity = await getIdentity();

@@ -15,7 +15,7 @@ export async function buildPptx(title: string, slides: SlideData[]): Promise<Buf
   cover.addText("Every point cited to the source and confidence-scored", {
     x: 0.6, y: 3.5, w: 12, h: 0.6, fontSize: 18, color: "A7B0C5", fontFace: "Calibri",
   });
-  cover.addText("MeetIQ", { x: 0.6, y: 6.6, w: 4, h: 0.4, fontSize: 14, bold: true, color: BRAND, fontFace: "Calibri" });
+  cover.addText("VeriVox", { x: 0.6, y: 6.6, w: 4, h: 0.4, fontSize: 14, bold: true, color: BRAND, fontFace: "Calibri" });
 
   for (const s of slides) {
     const slide = pptx.addSlide();

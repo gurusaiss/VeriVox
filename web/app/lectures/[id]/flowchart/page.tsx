@@ -5,7 +5,7 @@ import { getRepo, getService } from "../../../../lib/singletons.ts";
 import { releasedAssetsOr404 } from "../../../../lib/lectures.ts";
 import type { RevisionNotes } from "../../../../../src/types.ts";
 
-export const metadata = { title: "Flowchart · MeetIQ" };
+export const metadata = { title: "Flowchart · VeriVox" };
 
 function mmss(sec: number): string {
   return `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;

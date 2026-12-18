@@ -3,7 +3,7 @@ import { getIdentity, hasRole } from "../../lib/auth.ts";
 import { getRepo, getService } from "../../lib/singletons.ts";
 import { noun } from "../../lib/features.ts";
 
-export const metadata = { title: "Approvals · MeetIQ" };
+export const metadata = { title: "Approvals · VeriVox" };
 
 export default async function ApprovalsPage() {
   const identity = await getIdentity();
