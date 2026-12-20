@@ -10,17 +10,20 @@ function mmss(sec: number): string {
 
 export function NotesView({ notes }: { notes: RevisionNotes }) {
   return (
-    <>
+    <div className="grid">
       {notes.topics.map((topic, i) => (
-        <div className="card" key={i}>
-          <div className="row">
-            <strong style={{ fontSize: 16 }}>{topic.title}</strong>
+        <div className="card" style={{ margin: 0 }} key={i}>
+          <div className="row" style={{ marginBottom: 10 }}>
+            <strong style={{ fontSize: 16 }}>
+              <span className="qnum" style={{ marginRight: 8 }}>{String(i + 1).padStart(2, "0")}</span>
+              {topic.title}
+            </strong>
             <span className="ts">▶ {mmss(topic.start)}</span>
           </div>
           {topic.points.map((p, j) => (
             <div className={`point${p.flagged ? " flagged" : ""}`} key={j}>
-              {p.text}
-              <div style={{ marginTop: 6 }}>
+              <div>{p.text}</div>
+              <div className="point-meta">
                 <GroundingBadge confidence={p.confidence} flagged={p.flagged} />
                 <SrcChips refs={p.sourceRefs} />
               </div>
@@ -31,6 +34,6 @@ export function NotesView({ notes }: { notes: RevisionNotes }) {
           ))}
         </div>
       ))}
-    </>
+    </div>
   );
 }
