@@ -93,7 +93,7 @@ export function toolHref(tool: string, lectureId: string, canManage: boolean): s
     case "flashcards":
     case "quiz":
     case "actions":
-      return canManage ? `/lectures/${id}/review#${tool}` : `/lectures/${id}/student#${tool}`;
+      return canManage ? `/lectures/${id}/review?tab=${tool}` : `/lectures/${id}/student?tab=${tool}`;
     case "flowchart":
       return `/lectures/${id}/flowchart`;
     case "transcript":

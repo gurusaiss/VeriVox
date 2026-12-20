@@ -15,11 +15,24 @@ export function NewInputForm({ initialMode, defaultId }: { initialMode: Mode; de
   const [mode, setMode] = useState<Mode>(initialMode);
   const [hasRecording, setHasRecording] = useState(false);
   const [chars, setChars] = useState(0);
+  const [busy, setBusy] = useState(false);
+  const [selected, setSelected] = useState<string[]>(["notes", "flashcards", "quiz", "actions"]);
   const isAudio = mode === "record" || mode === "upload";
   const source = MODES.find((m) => m.key === mode)!.source;
+  const toggleType = (t: string) =>
+    setSelected((prev) => (prev.includes(t) ? prev.filter((x) => x !== t) : [...prev, t]));
 
   return (
-    <form action="/lectures" method="post" encType="multipart/form-data">
+    <form
+      action="/lectures"
+      method="post"
+      encType="multipart/form-data"
+      onSubmit={(e) => {
+        if (busy || selected.length === 0) e.preventDefault();
+        else setBusy(true);
+      }}
+    >
+      <input type="hidden" name="autoProcess" value="on" />
       <div className="seg" role="tablist" aria-label="Input type">
         {MODES.map((m) => (
           <button
@@ -89,9 +102,32 @@ export function NewInputForm({ initialMode, defaultId }: { initialMode: Mode; de
         <input type="hidden" name="noticeShown" value="on" />
       )}
 
+      <div style={{ marginTop: 16 }}>
+        <label style={{ marginBottom: 8 }}>What should VeriVox generate?</label>
+        <div className="gen-options" role="group" aria-label="Choose what to generate">
+          {[
+            { value: "notes", label: "Revision notes" },
+            { value: "flashcards", label: "Flashcards" },
+            { value: "quiz", label: "Quiz" },
+            { value: "actions", label: "Action items" },
+          ].map((opt) => (
+            <label key={opt.value} className="gen-opt">
+              <input
+                type="checkbox"
+                name="types"
+                value={opt.value}
+                checked={selected.includes(opt.value)}
+                onChange={() => toggleType(opt.value)}
+              />
+              <span>{opt.label}</span>
+            </label>
+          ))}
+        </div>
+      </div>
+
       <div style={{ marginTop: 20, display: "flex", gap: 10, flexWrap: "wrap" }}>
-        <button className="btn" disabled={mode === "record" && !hasRecording}>
-          Create input →
+        <button className="btn" disabled={busy || selected.length === 0 || (mode === "record" && !hasRecording)}>
+          {busy ? "Saving & starting…" : "Save & Generate →"}
         </button>
         <a className="btn ghost" href="/">Cancel</a>
       </div>

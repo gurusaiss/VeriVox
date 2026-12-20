@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity, hasRole } from "../../lib/auth.ts";
 import { getService } from "../../lib/singletons.ts";
 import { isValidLectureId } from "../../../src/web/lecture-id.ts";
+import type { AssetType } from "../../../src/types.ts";
 import { ConflictError } from "../../../src/services/lecture-service.ts";
 import { htmlError, escapeHtml, isError, publicUrl } from "../../lib/http.ts";
 import {
@@ -103,6 +104,23 @@ export async function POST(req: NextRequest) {
   // Written after createLecture so a duplicate id (409) never overwrites an existing input.
   if (media) await saveMedia(mediaRef, media);
   else if (text !== null) await saveText(mediaRef, text);
+
+  if (form.get("autoProcess") === "on") {
+    const valid = new Set<AssetType>(["notes", "flashcards", "quiz", "actions"]);
+    const selected = form
+      .getAll("types")
+      .map((v) => String(v))
+      .filter((v): v is AssetType => valid.has(v as AssetType));
+    try {
+      await getService().enqueueProcessLecture(identity!.institutionId, lectureId, {
+        diarize: true,
+        ...(selected.length > 0 ? { assetTypes: selected } : {}),
+      });
+      return NextResponse.redirect(publicUrl(req, `/?queued=${encodeURIComponent(lectureId)}`), { status: 303 });
+    } catch {
+      // e.g. missing consent checkbox: fall back to dashboard so user can see/fix it.
+    }
+  }
 
   return NextResponse.redirect(publicUrl(req, `/?configure=${encodeURIComponent(lectureId)}`), { status: 303 });
 }

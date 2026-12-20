@@ -46,6 +46,20 @@ export async function GET(
     if (!a) return htmlError(404, "<h1>Notes not released yet</h1>");
     return download(notesToMarkdown(lectureId, a.content as RevisionNotes), "text/markdown", `${lectureId}-notes.md`);
   }
+  if (file === "notes.doc") {
+    const a = approved.find((x) => x.type === "notes");
+    if (!a) return htmlError(404, "<h1>Notes not released yet</h1>");
+    const notes = a.content as RevisionNotes;
+    const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${escapeHtml(lectureId)} Notes</title></head><body><h1>${escapeHtml(lectureId)} — Revision Notes</h1>${notes.topics
+      .map(
+        (t) =>
+          `<h2>${escapeHtml(t.title)}</h2><ul>${t.points
+            .map((p) => `<li>${p.flagged ? "[Low-confidence] " : ""}${escapeHtml(p.text)} (${Math.round(p.confidence * 100)}%)</li>`)
+            .join("")}</ul>`,
+      )
+      .join("")}</body></html>`;
+    return download(html, "application/msword", `${lectureId}-notes.doc`);
+  }
   if (file === "flashcards.csv") {
     const a = approved.find((x) => x.type === "flashcards");
     if (!a) return htmlError(404, "<h1>Flashcards not released yet</h1>");

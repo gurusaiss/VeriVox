@@ -6,7 +6,20 @@ import { getLLMProvider } from "../../../../src/providers/llm/index.ts";
 import { ground } from "../../../../src/pipeline/grounding.ts";
 import { config } from "../../../../src/config.ts";
 
-/** Grounded Q&A over one session's transcript (optionally anchored to a clicked segment). */
+type CachedAnswer = {
+  answer: string;
+  citedSegmentIds: string[];
+  confidence: number;
+  flagged: boolean;
+};
+
+const g = globalThis as unknown as { __qaCache?: Map<string, CachedAnswer> };
+function qaCache(): Map<string, CachedAnswer> {
+  if (!g.__qaCache) g.__qaCache = new Map();
+  return g.__qaCache;
+}
+
+/** Grounded Q&A over one session's transcript (optionally anchored to a clicked segment), cached to save LLM tokens. */
 export async function POST(req: NextRequest) {
   const identity = await getIdentity();
   if (!identity) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
@@ -34,6 +47,12 @@ export async function POST(req: NextRequest) {
     throw e;
   }
 
+  const cacheKey = `${identity.institutionId}:${lectureId}:${segmentId ?? ""}:${question.toLowerCase()}`;
+  const cached = qaCache().get(cacheKey);
+  if (cached) {
+    return NextResponse.json({ ...cached, cached: true });
+  }
+
   const llm = getLLMProvider();
   if (!llm.askQuestion) {
     return NextResponse.json({ error: "Q&A is not supported by the active LLM provider." }, { status: 501 });
@@ -52,10 +71,15 @@ export async function POST(req: NextRequest) {
     });
   }
 
-  return NextResponse.json({
+  const payload: CachedAnswer = {
     answer: grounded.text,
     citedSegmentIds: grounded.sourceRefs,
     confidence: grounded.confidence,
     flagged: grounded.flagged,
-  });
+  };
+  const cache = qaCache();
+  if (cache.size >= 500) cache.clear();
+  cache.set(cacheKey, payload);
+
+  return NextResponse.json({ ...payload, cached: false });
 }

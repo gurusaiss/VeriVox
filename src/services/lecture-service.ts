@@ -23,8 +23,11 @@ import type {
   CoursePatch,
 } from "../persistence/repository.ts";
 import { processLecture as runPipeline } from "../pipeline/pipeline.ts";
+import { segmentTopics } from "../pipeline/segment.ts";
+import { buildAssets } from "../pipeline/assets.ts";
 import { search } from "../pipeline/rag.ts";
 import { getEmbeddingsProvider } from "../providers/embeddings/index.ts";
+import { getLLMProvider } from "../providers/llm/index.ts";
 import type { CaptureSource } from "../integrations/capture.ts";
 import type { LmsConnector, LmsItem } from "../integrations/lms.ts";
 import type { JobQueue } from "../queue/job-queue.ts";
@@ -293,6 +296,49 @@ export class LectureService {
         `All-party-consent tenant: recording notice was not shown for ${lectureId}. Refusing to process.`,
       );
     }
+  }
+
+  /**
+   * Return a specific asset from the DB if it already exists (zero LLM calls).
+   * If missing and the actor is staff with a saved transcript, generate ONLY
+   * that asset type, persist it in the DB, and return it.
+   */
+  async ensureAsset(
+    institutionId: string,
+    lectureId: string,
+    assetType: AssetType,
+    actor: Actor,
+  ): Promise<StoredAsset> {
+    const lecture = await this.repo.getLecture(institutionId, lectureId);
+    if (!lecture) throw new NotFoundError(`Lecture ${lectureId} not found`);
+    if (!(await this.canReachCourse(institutionId, lecture.courseId, actor))) {
+      throw new NotFoundError(`Lecture ${lectureId} not found`);
+    }
+
+    const existing = (await this.repo.listAssets(institutionId, lectureId)).find((a) => a.type === assetType);
+    if (existing) {
+      if (!isStaff(actor.role) && existing.status !== "approved") {
+        throw new AuthorizationError(`Asset ${assetType} for ${lectureId} has not been approved yet.`);
+      }
+      return existing;
+    }
+
+    if (!isStaff(actor.role)) {
+      throw new AuthorizationError(`Asset ${assetType} for ${lectureId} has not been generated or approved yet.`);
+    }
+
+    const transcript = await this.repo.getTranscript(institutionId, lectureId);
+    if (!transcript) {
+      throw new NotFoundError(`Transcript for ${lectureId} not found; process the recording first.`);
+    }
+
+    const llm = getLLMProvider();
+    const topics = await segmentTopics(llm, transcript);
+    const built = await buildAssets(llm, transcript, topics, config.quality, [assetType]);
+    const [saved] = await this.repo.saveAssets(institutionId, lectureId, built);
+    if (!saved) throw new Error(`Failed to save generated ${assetType} for ${lectureId}`);
+    await this.audit(institutionId, actor.id, "asset.generated_ondemand", `${lectureId}:${assetType}`);
+    return saved;
   }
 
   /** Faculty approval gate (FR-14). Students never bypass this. */

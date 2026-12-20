@@ -1,27 +1,47 @@
 import { redirect, notFound, forbidden } from "next/navigation";
 import { getIdentity, hasRole } from "../../../../lib/auth.ts";
 import { getRepo, getService, getLms } from "../../../../lib/singletons.ts";
+import type { AssetType } from "../../../../../src/types.ts";
 import { AssetPanel } from "../../../../components/AssetPanel.tsx";
 
 export const metadata = { title: "Review · VeriVox" };
+
+const REVIEW_TABS: { key: AssetType; label: string }[] = [
+  { key: "notes", label: "Revision notes" },
+  { key: "flashcards", label: "Flashcards" },
+  { key: "quiz", label: "Quiz" },
+  { key: "actions", label: "Decisions & actions" },
+];
 
 export default async function ReviewPage({
   params,
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ published?: string; total?: string; hold?: string }>;
+  searchParams: Promise<{ published?: string; total?: string; hold?: string; tab?: string }>;
 }) {
   const identity = await getIdentity();
   if (!identity) redirect("/login");
   if (!hasRole(identity, ["faculty", "ta", "admin"])) forbidden();
 
   const { id: lectureId } = await params;
-  const { published, total, hold } = await searchParams;
+  const { published, total, hold, tab } = await searchParams;
   const lecture = await getRepo().getLecture(identity.institutionId, lectureId);
   if (!lecture) notFound();
 
-  const assets = await getService().reviewQueue(identity.institutionId, lectureId);
+  const requestedTab = REVIEW_TABS.find((t) => t.key === tab)?.key;
+  let assets = await getService().reviewQueue(identity.institutionId, lectureId);
+  // If staff selected a category not generated yet, generate & cache ONLY that category in DB.
+  if (requestedTab && !assets.some((a) => a.type === requestedTab) && lecture.status === "processed") {
+    try {
+      await getService().ensureAsset(identity.institutionId, lectureId, requestedTab, identity);
+      assets = await getService().reviewQueue(identity.institutionId, lectureId);
+    } catch {
+      /* leave empty if transcript unavailable */
+    }
+  }
+  const activeAsset = (requestedTab && assets.find((a) => a.type === requestedTab)) || assets[0];
+  const enc = encodeURIComponent(lectureId);
   const approvedCount = assets.filter((a) => a.status === "approved").length;
   const lms = getLms();
   const holdBy = lecture.hold
@@ -113,11 +133,26 @@ export default async function ReviewPage({
         )}
       </div>
 
-      {assets.map((a) => (
-        <div key={a.id}>
-          <AssetPanel asset={a} mode="review" />
-        </div>
-      ))}
+      <div className="tabs" role="navigation" aria-label="Review categories">
+        {REVIEW_TABS.map((t) => {
+          const exists = assets.some((a) => a.type === t.key);
+          const isOn = activeAsset?.type === t.key;
+          return (
+            <a key={t.key} className={`tab${isOn ? " on" : ""}`} href={`/lectures/${enc}/review?tab=${t.key}`}>
+              {t.label}{!exists && lecture.status === "processed" ? " +" : ""}
+            </a>
+          );
+        })}
+        <a className="tab" href={`/lectures/${enc}/flowchart`}>Flowchart</a>
+        <a className="tab" href={`/lectures/${enc}/slides`}>PPT slides</a>
+        <a className="tab" href={`/lectures/${enc}/transcript`}>Audio &amp; transcript</a>
+      </div>
+
+      {activeAsset ? (
+        <AssetPanel asset={activeAsset} mode="review" />
+      ) : (
+        <div className="empty">No generated assets for this session yet.</div>
+      )}
 
       <p style={{ marginTop: 24 }}>
         <a className="btn small ghost" href={`/lectures/${encodeURIComponent(lectureId)}/transcript`}>Transcript &amp; captions</a>{" "}
