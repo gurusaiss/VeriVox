@@ -18,11 +18,11 @@ const ADMIN_HREF: Record<string, string> = { approvals: "/approvals", audit: "/a
 export default async function HomePage({
   searchParams,
 }: {
-  searchParams: Promise<{ welcome?: string; queued?: string; verified?: string }>;
+  searchParams: Promise<{ welcome?: string; queued?: string; verified?: string; configure?: string }>;
 }) {
   const identity = await getIdentity();
   if (!identity) redirect("/login");
-  const { welcome, queued, verified } = await searchParams;
+  const { welcome, queued, verified, configure } = await searchParams;
 
   const lectures = await getRepo().listLecturesByCourse(identity.institutionId, identity.courseId!);
   const { inputs, tools, admin, access } = tilesFor(identity);
@@ -42,6 +42,12 @@ export default async function HomePage({
   return (
     <>
       {processing > 0 && <AutoRefresh intervalMs={4000} />}
+      {configure && (
+        <div className="notice ok" role="status">
+          <strong>{configure}</strong> uploaded. Choose what you want VeriVox to generate below and click{" "}
+          <strong>▶ Generate selected</strong>.
+        </div>
+      )}
       {welcome && (
         <div className="notice ok" role="status">
           Welcome, {identity.name.split(" ")[0]}! Your {title.toLowerCase()} account is ready.
@@ -149,7 +155,7 @@ export default async function HomePage({
             <div className="actions">
               {l.status === "created" ? (
                 <>
-                  {canManage && <ProcessForm id={l.id} />}
+                  {canManage && <ProcessForm id={l.id} defaultOpen={configure === l.id} />}
                   {canManage && !l.hold && <DeleteLectureForm id={l.id} />}
                 </>
               ) : l.status === "failed" ? (

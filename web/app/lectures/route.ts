@@ -104,5 +104,5 @@ export async function POST(req: NextRequest) {
   if (media) await saveMedia(mediaRef, media);
   else if (text !== null) await saveText(mediaRef, text);
 
-  return NextResponse.redirect(publicUrl(req, "/"), { status: 303 });
+  return NextResponse.redirect(publicUrl(req, `/?configure=${encodeURIComponent(lectureId)}`), { status: 303 });
 }

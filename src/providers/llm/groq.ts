@@ -1,6 +1,7 @@
 import type { Transcript, TopicSegment } from "../../types.ts";
 import type {
   LLMProvider,
+  StatementDraft,
   TopicDraft,
   NotesDraft,
   FlashcardsDraft,
@@ -84,6 +85,16 @@ export class GroqLLMProvider implements LLMProvider {
       `List the decisions made and the action items assigned in this meeting. For each action item, name the owner if the transcript says who, otherwise null. Cite only segment ids shown.\n\nTopics:\n${topics.map((x) => `- ${x.title} [${x.segmentIds.join(", ")}]`).join("\n")}\n\nTranscript:\n${render(t)}`,
       "actions",
       ACTIONS_SCHEMA,
+    );
+  }
+
+  async askQuestion(t: Transcript, segmentId: string | null, question: string): Promise<StatementDraft> {
+    const focus = segmentId ? `Focus segment: [${segmentId}]. ` : "";
+    return this.callJSON<StatementDraft>(
+      "You answer questions strictly from the provided transcript. Every answer MUST cite the transcript segment ids it relies on in sourceRefs. If the transcript does not answer the question, state that clearly and leave sourceRefs empty.",
+      `${focus}Question: ${question}\n\nTranscript:\n${render(t)}`,
+      "answer",
+      STATEMENT,
     );
   }
 

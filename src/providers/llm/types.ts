@@ -49,4 +49,6 @@ export interface LLMProvider {
   makeFlashcards(t: Transcript, topics: TopicSegment[]): Promise<FlashcardsDraft>;
   makeQuiz(t: Transcript, topics: TopicSegment[]): Promise<QuizDraft>;
   extractActions(t: Transcript, topics: TopicSegment[]): Promise<ActionsDraft>;
+  /** Answer a user question grounded in the transcript (optionally anchored to one segment). */
+  askQuestion?(t: Transcript, segmentId: string | null, question: string): Promise<StatementDraft>;
 }

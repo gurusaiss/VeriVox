@@ -1,4 +1,4 @@
-import type { PipelineResult } from "../types.ts";
+import type { AssetType, PipelineResult } from "../types.ts";
 import { config } from "../config.ts";
 import { getTranscriptionProvider } from "../providers/transcription/index.ts";
 import {
@@ -16,6 +16,7 @@ export interface ProcessLectureInput {
   mediaRef: string;
   diarize?: boolean;
   speakerHints?: Record<string, string>;
+  assetTypes?: AssetType[];
 }
 
 /**
@@ -45,7 +46,7 @@ export async function processLecture(
   });
 
   const topics = await segmentTopics(llm, transcript);
-  const assets = await buildAssets(llm, transcript, topics, config.quality);
+  const assets = await buildAssets(llm, transcript, topics, config.quality, input.assetTypes);
   const chunks = await buildChunks(embeddings, transcript, topics);
 
   return { transcript, topics, assets, chunks };

@@ -1,6 +1,7 @@
 import type { Transcript, TopicSegment } from "../../types.ts";
 import type {
   LLMProvider,
+  StatementDraft,
   TopicDraft,
   NotesDraft,
   FlashcardsDraft,
@@ -137,6 +138,27 @@ export class MockLLMProvider implements LLMProvider {
       });
     }
     return { decisions, actionItems };
+  }
+
+  async askQuestion(t: Transcript, segmentId: string | null, question: string): Promise<StatementDraft> {
+    const byId = index(t);
+    const focus = segmentId ? byId.get(segmentId) : undefined;
+    const words = question.toLowerCase().split(/\W+/).filter((w) => w.length > 3);
+    const best =
+      focus ??
+      t.segments
+        .map((s) => ({
+          s,
+          hits: words.filter((w) => s.text.toLowerCase().includes(w)).length,
+        }))
+        .sort((a, b) => b.hits - a.hits)[0]?.s;
+    if (!best) {
+      return { text: "No matching transcript segment was found.", sourceRefs: [] };
+    }
+    return {
+      text: `Based on [${best.id}] (${fmt(best.start)}): ${best.text.trim()}`,
+      sourceRefs: [best.id],
+    };
   }
 }
 

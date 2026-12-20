@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { basename } from "node:path";
 import type { Transcript, TranscriptSegment } from "../../types.ts";
 import type { TranscribeOptions, TranscriptionProvider } from "./types.ts";
 
@@ -37,9 +38,11 @@ export class GroqTranscriptionProvider implements TranscriptionProvider {
 
   async transcribe(opts: TranscribeOptions): Promise<Transcript> {
     const bytes = await this.resolveAudioBytes(opts.mediaRef);
+    const filename = audioFilename(opts.mediaRef);
+    const mime = audioMime(filename);
 
     const form = new FormData();
-    form.set("file", new Blob([new Uint8Array(bytes)]), "audio");
+    form.set("file", new Blob([new Uint8Array(bytes)], { type: mime }), filename);
     form.set("model", this.model);
     form.set("response_format", "verbose_json");
     // Word-level timestamps give finer-grained segments than the default
@@ -115,4 +118,30 @@ function toConfidence(avgLogprob: number, noSpeechProb: number): number {
 
 function clamp01(n: number): number {
   return Math.min(1, Math.max(0, n));
+}
+
+const AUDIO_MIME: Record<string, string> = {
+  mp3: "audio/mpeg",
+  mpga: "audio/mpeg",
+  mpeg: "audio/mpeg",
+  wav: "audio/wav",
+  m4a: "audio/mp4",
+  mp4: "video/mp4",
+  webm: "audio/webm",
+  ogg: "audio/ogg",
+  oga: "audio/ogg",
+  flac: "audio/flac",
+};
+
+/** Groq Whisper infers container format from the filename extension; never send bare "audio". */
+function audioFilename(mediaRef: string): string {
+  const clean = mediaRef.split("?")[0] ?? "";
+  const base = basename(clean);
+  const ext = /\.([a-zA-Z0-9]{2,5})$/.exec(base)?.[1]?.toLowerCase();
+  return ext && ext in AUDIO_MIME ? base : "audio.mp3";
+}
+
+function audioMime(filename: string): string {
+  const ext = /\.([a-zA-Z0-9]{2,5})$/.exec(filename)?.[1]?.toLowerCase() ?? "";
+  return AUDIO_MIME[ext] ?? "audio/mpeg";
 }

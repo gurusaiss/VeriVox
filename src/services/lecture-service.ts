@@ -10,7 +10,7 @@
  * Every state change writes an audit event (compliance evidence for "Ted").
  */
 import { randomBytes } from "node:crypto";
-import type { SearchHit, Transcript } from "../types.ts";
+import type { AssetType, SearchHit, Transcript } from "../types.ts";
 import type {
   Repository,
   Institution,
@@ -170,7 +170,7 @@ export class LectureService {
   async processLecture(
     institutionId: string,
     lectureId: string,
-    opts: { diarize?: boolean; speakerHints?: Record<string, string> } = {},
+    opts: { diarize?: boolean; speakerHints?: Record<string, string>; assetTypes?: AssetType[] } = {},
   ): Promise<StoredAsset[]> {
     const lecture = await this.repo.getLecture(institutionId, lectureId);
     if (!lecture) throw new NotFoundError(`Lecture ${lectureId} not found`);
@@ -218,7 +218,7 @@ export class LectureService {
   async enqueueProcessLecture(
     institutionId: string,
     lectureId: string,
-    opts: { diarize?: boolean; speakerHints?: Record<string, string> } = {},
+    opts: { diarize?: boolean; speakerHints?: Record<string, string>; assetTypes?: AssetType[] } = {},
   ): Promise<void> {
     const lecture = await this.repo.getLecture(institutionId, lectureId);
     if (!lecture) throw new NotFoundError(`Lecture ${lectureId} not found`);
@@ -254,7 +254,7 @@ export class LectureService {
     lectureId: string,
     courseId: string,
     mediaRef: string,
-    opts: { diarize?: boolean; speakerHints?: Record<string, string> },
+    opts: { diarize?: boolean; speakerHints?: Record<string, string>; assetTypes?: AssetType[] },
   ): Promise<StoredAsset[]> {
     try {
       const result = await runPipeline({
@@ -262,6 +262,7 @@ export class LectureService {
         mediaRef,
         ...(opts.diarize !== undefined ? { diarize: opts.diarize } : {}),
         ...(opts.speakerHints ? { speakerHints: opts.speakerHints } : {}),
+        ...(opts.assetTypes ? { assetTypes: opts.assetTypes } : {}),
       });
 
       await this.repo.saveTranscript(institutionId, result.transcript);
@@ -275,6 +276,8 @@ export class LectureService {
       return stored;
     } catch (err) {
       await this.repo.setLectureStatus(institutionId, lectureId, "failed");
+      const msg = err instanceof Error ? err.message : String(err);
+      await this.audit(institutionId, "system", "lecture.failed", `${lectureId}: ${msg.slice(0, 180)}`).catch(() => {});
       throw err;
     }
   }

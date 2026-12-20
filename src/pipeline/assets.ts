@@ -2,6 +2,7 @@ import type {
   Transcript,
   TopicSegment,
   KnowledgeAsset,
+  AssetType,
   RevisionNotes,
   Flashcard,
   Quiz,
@@ -11,10 +12,12 @@ import type {
 import type { LLMProvider } from "../providers/llm/types.ts";
 import { ground, assetQuality } from "./grounding.ts";
 
+const ALL_ASSET_TYPES: AssetType[] = ["notes", "flashcards", "quiz", "actions"];
+
 /**
- * Generates the three v1 knowledge assets (notes, flashcards, quiz) from a
- * transcript + topics, grounding every statement and computing per-asset
- * quality. Assets that exceed the auto-hold flag ratio are marked
+ * Generates the requested knowledge assets (default: notes, flashcards, quiz,
+ * actions) from a transcript + topics, grounding every statement and computing
+ * per-asset quality. Assets that exceed the auto-hold flag ratio are marked
  * `auto_held` — they wait for the faculty approve gate (FR-14) rather than
  * going to students (NFR-1).
  */
@@ -23,18 +26,19 @@ export async function buildAssets(
   transcript: Transcript,
   topics: TopicSegment[],
   quality: { confidenceFlagThreshold: number; assetAutoHoldFlagRatio: number },
+  assetTypes?: AssetType[],
 ): Promise<KnowledgeAsset[]> {
   const segs = new Map(transcript.segments.map((s) => [s.id, s]));
   const th = quality.confidenceFlagThreshold;
+  const wanted = new Set<AssetType>(assetTypes && assetTypes.length > 0 ? assetTypes : ALL_ASSET_TYPES);
 
-  const notes = await buildNotes(llm, transcript, topics, segs, th);
-  const flashcards = await buildFlashcards(llm, transcript, topics, segs, th);
-  const quiz = await buildQuiz(llm, transcript, topics, segs, th);
-  const actions = await buildActions(llm, transcript, topics, segs, th);
+  const built: KnowledgeAsset[] = [];
+  if (wanted.has("notes")) built.push(await buildNotes(llm, transcript, topics, segs, th));
+  if (wanted.has("flashcards")) built.push(await buildFlashcards(llm, transcript, topics, segs, th));
+  if (wanted.has("quiz")) built.push(await buildQuiz(llm, transcript, topics, segs, th));
+  if (wanted.has("actions")) built.push(await buildActions(llm, transcript, topics, segs, th));
 
-  return [notes, flashcards, quiz, actions].map((a) =>
-    applyAutoHold(a, quality.assetAutoHoldFlagRatio),
-  );
+  return built.map((a) => applyAutoHold(a, quality.assetAutoHoldFlagRatio));
 }
 
 async function buildNotes(

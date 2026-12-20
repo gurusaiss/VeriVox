@@ -1,20 +1,14 @@
+import { stat } from "node:fs/promises";
+import { resolve } from "node:path";
 import { redirect, notFound } from "next/navigation";
 import { getIdentity, hasRole } from "../../../../lib/auth.ts";
-import { getService } from "../../../../lib/singletons.ts";
+import { getRepo, getService } from "../../../../lib/singletons.ts";
 import { isError } from "../../../../lib/http.ts";
+import { mediaDir } from "../../../../lib/media.ts";
 import { config } from "../../../../../src/config.ts";
-import { GroundingBadge } from "../../../../components/GroundingBadge.tsx";
+import { TranscriptStudio } from "../../../../components/TranscriptStudio.tsx";
 
 export const metadata = { title: "Transcript · VeriVox" };
-
-function clock(sec: number): string {
-  const h = Math.floor(sec / 3600);
-  const m = Math.floor((sec % 3600) / 60);
-  const s = Math.floor(sec % 60);
-  const mm = String(m).padStart(2, "0");
-  const ss = String(s).padStart(2, "0");
-  return h > 0 ? `${h}:${mm}:${ss}` : `${m}:${ss}`;
-}
 
 export default async function TranscriptPage({ params }: { params: Promise<{ id: string }> }) {
   const identity = await getIdentity();
@@ -52,6 +46,15 @@ export default async function TranscriptPage({ params }: { params: Promise<{ id:
   const integrity = await getService().verifyTranscriptIntegrity(identity.institutionId, lectureId, identity);
   const threshold = config.quality.confidenceFlagThreshold;
   const unclear = transcript.segments.filter((s) => s.confidence < threshold).length;
+  const lecture = await getRepo().getLecture(identity.institutionId, lectureId);
+  let hasAudio = false;
+  if (lecture) {
+    const baseDir = resolve(mediaDir());
+    const filePath = resolve(lecture.mediaRef);
+    if (filePath.startsWith(baseDir + "/") || filePath.startsWith(baseDir + "\\")) {
+      hasAudio = await stat(filePath).then((s) => s.isFile()).catch(() => false);
+    }
+  }
 
   return (
     <>
@@ -115,29 +118,12 @@ export default async function TranscriptPage({ params }: { params: Promise<{ id:
         </div>
       )}
 
-      <div className="card">
-        {transcript.segments.length === 0 ? (
-          <p className="muted">This transcript is empty.</p>
-        ) : (
-          transcript.segments.map((s) => {
-            const flagged = s.confidence < threshold;
-            return (
-              <div className={`tline${flagged ? " flagged" : ""}`} key={s.id} id={s.id}>
-                <span className="ts">{clock(s.start)}</span>
-                <div>
-                  {s.speaker && <span className="who">{s.speaker}</span>}
-                  <span>{s.text}</span>
-                  {flagged && (
-                    <div style={{ marginTop: 4 }}>
-                      <GroundingBadge confidence={s.confidence} flagged />
-                    </div>
-                  )}
-                </div>
-              </div>
-            );
-          })
-        )}
-      </div>
+      <TranscriptStudio
+        lectureId={lectureId}
+        segments={transcript.segments}
+        threshold={threshold}
+        hasAudio={hasAudio}
+      />
 
       <p style={{ marginTop: 24 }}>
         {canManage && (

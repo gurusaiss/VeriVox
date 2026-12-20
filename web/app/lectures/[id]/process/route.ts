@@ -1,8 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getIdentity, hasRole } from "../../../../lib/auth.ts";
 import { getService } from "../../../../lib/singletons.ts";
+import type { AssetType } from "../../../../../src/types.ts";
 import { ComplianceError, ConflictError, NotFoundError } from "../../../../../src/services/lecture-service.ts";
 import { forbidResponse, htmlError, escapeHtml, isError, publicUrl } from "../../../../lib/http.ts";
+
+const VALID_TYPES = new Set<AssetType>(["notes", "flashcards", "quiz", "actions"]);
 
 export async function POST(
   req: NextRequest,
@@ -12,11 +15,21 @@ export async function POST(
   if (!hasRole(identity, ["faculty", "ta", "admin"])) return forbidResponse();
   const { id: lectureId } = await params;
 
+  let assetTypes: AssetType[] | undefined;
+  try {
+    const form = await req.formData();
+    const raw = form.getAll("types").map((v) => String(v)).filter((v): v is AssetType => VALID_TYPES.has(v as AssetType));
+    if (raw.length > 0) assetTypes = raw;
+  } catch {
+    /* empty or non-form body: default to generating all asset types */
+  }
+
   try {
     // Enqueues and returns immediately — the pipeline (transcription + LLM
     // calls) runs on the background job queue, not inline in this request.
     await getService().enqueueProcessLecture(identity!.institutionId, lectureId, {
       diarize: true,
+      ...(assetTypes ? { assetTypes } : {}),
     });
   } catch (e) {
     if (isError(e, "ComplianceError")) {
