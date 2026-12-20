@@ -1,10 +1,10 @@
-/* VeriVox — a field-notebook look: warm paper, ink, one accent per organisation.
+/* VeriVox — clean black-and-white editorial look; color only where needed (verified, warning, danger).
    No gradients, no glass, no emoji. Verification is drawn as a rubber stamp. */
 :root{
-  --bg:#f2ede3; --bg2:#e9e2d3; --panel:#fbf9f4; --panel2:#f5f1e8; --ink:#1c1a15; --muted:#6a6454;
-  --line:#d8cfbb; --brand:#1f5c4a; --brand2:#1f5c4a; --brand-ink:#fbf9f4; --brand-soft:rgba(31,92,74,.09);
-  --ok:#2c6b3c; --ok-bg:rgba(44,107,60,.11); --warn:#8a5a00; --warn-bg:#f6ebcf; --warn-line:#dcc287;
-  --danger:#a63a2b; --danger-bg:rgba(166,58,43,.10); --chip:#ebe4d3;
+  --bg:#ffffff; --bg2:#f5f5f5; --panel:#ffffff; --panel2:#fafafa; --ink:#111111; --muted:#595959;
+  --line:#e2e2e2; --brand:#111111; --brand2:#111111; --brand-ink:#ffffff; --brand-soft:rgba(17,17,17,.05);
+  --ok:#166534; --ok-bg:rgba(22,101,52,.10); --warn:#92400e; --warn-bg:#fef3c7; --warn-line:#d97706;
+  --danger:#b91c1c; --danger-bg:rgba(185,28,28,.10); --chip:#f0f0f0;
   --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
   --radius:8px; --lift:3px 3px 0 var(--ink);
@@ -12,11 +12,11 @@
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#15130e; --bg2:#1b1812; --panel:#1d1a14; --panel2:#231f18; --ink:#efe9db; --muted:#a39b88;
-    --line:#38332a; --brand:#79d1a4; --brand2:#79d1a4; --brand-ink:#12100b; --brand-soft:rgba(121,209,164,.10);
-    --ok:#86d494; --ok-bg:rgba(134,212,148,.12); --warn:#e2b658; --warn-bg:rgba(226,182,88,.10); --warn-line:rgba(226,182,88,.35);
-    --danger:#ee8f7f; --danger-bg:rgba(238,143,127,.12); --chip:#2a251c;
-    --lift:3px 3px 0 var(--brand);
+    --bg:#0b0b0b; --bg2:#141414; --panel:#121212; --panel2:#1a1a1a; --ink:#f5f5f5; --muted:#a3a3a3;
+    --line:#2a2a2a; --brand:#f5f5f5; --brand2:#f5f5f5; --brand-ink:#0b0b0b; --brand-soft:rgba(245,245,245,.08);
+    --ok:#4ade80; --ok-bg:rgba(74,222,128,.12); --warn:#fbbf24; --warn-bg:rgba(251,191,36,.10); --warn-line:rgba(251,191,36,.35);
+    --danger:#f87171; --danger-bg:rgba(248,113,113,.12); --chip:#222222;
+    --lift:3px 3px 0 var(--ink);
   }
 }
 *{box-sizing:border-box}
@@ -336,7 +336,6 @@ details>summary.section-title::before{content:"\25B8";color:var(--brand)}
 details[open]>summary.section-title::before{content:"\25BE"}
 
 /* ── sectors, signup, invite, strength ─── */
-@media (prefers-color-scheme: light){body[style*="--sector"]{--brand:var(--sector);--brand2:var(--sector);--brand-soft:color-mix(in srgb,var(--sector) 9%,transparent)}}
 .sectors{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin:14px 0}
 .sector{position:relative;display:flex;flex-direction:column;gap:4px;padding:18px 18px 16px;background:var(--panel);border:1.5px solid var(--line);
   border-radius:var(--radius);color:var(--ink);background-image:none;overflow:hidden;
