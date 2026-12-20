@@ -28,11 +28,9 @@ export default async function PickPage({
 
   return (
     <>
-      <span className="eyebrow">Multi-layer studio</span>
+      <span className="eyebrow">Select recording</span>
       <h1>{tool.title}</h1>
-      <p className="sub">
-        Select one or more saved recordings, choose your output format, and view only what you asked for.
-      </p>
+      <p className="sub">{tool.desc}</p>
 
       {processed.length === 0 ? (
         <div className="empty">
@@ -51,7 +49,8 @@ export default async function PickPage({
       ) : (
         <PickStudioForm
           lectures={processed.map((l) => ({ id: l.id, captureSource: l.captureSource, createdAt: l.createdAt }))}
-          initialService={tool.key}
+          service={tool.key}
+          serviceTitle={tool.title}
         />
       )}
 
