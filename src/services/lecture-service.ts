@@ -311,7 +311,7 @@ export class LectureService {
   ): Promise<StoredAsset> {
     const lecture = await this.repo.getLecture(institutionId, lectureId);
     if (!lecture) throw new NotFoundError(`Lecture ${lectureId} not found`);
-    if (!(await this.canReachCourse(institutionId, lecture.courseId, actor))) {
+    if (!(await this.canAccessCourse(institutionId, lecture.courseId, actor))) {
       throw new NotFoundError(`Lecture ${lectureId} not found`);
     }
 

@@ -69,7 +69,7 @@ export async function GET(
     try {
       const buf = Buffer.allocUnsafe(len);
       await fh.read(buf, 0, len, start);
-      return new NextResponse(buf, {
+      return new NextResponse(new Uint8Array(buf), {
         status: 206,
         headers: {
           "content-type": contentType,
@@ -88,7 +88,7 @@ export async function GET(
   try {
     const buf = Buffer.allocUnsafe(size);
     await fh.read(buf, 0, size, 0);
-    return new NextResponse(buf, {
+    return new NextResponse(new Uint8Array(buf), {
       status: 200,
       headers: {
         "content-type": contentType,
