@@ -102,28 +102,22 @@ export default async function HomePage({
         </div>
       )}
 
-      <div className="bento">
-        {inputs.length > 0 && (
-          <section className="bento-5">
-            <div className="section-title" style={{ marginTop: 0 }}>1 · Add an input</div>
-            <div className="tiles" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(190px,1fr))" }}>
-              {inputs.map((t) => (
-                <Tile key={t.key} tile={t} href={`/new?mode=${t.key}`} />
-              ))}
-            </div>
-          </section>
-        )}
-
-        <section className={inputs.length > 0 ? "bento-7" : "bento-12"}>
-          <div className="section-title" style={{ marginTop: 0 }}>
-            {canManage ? "2 · Make something from it" : "What do you want to do?"}
-          </div>
+      {inputs.length > 0 && (
+        <>
+          <div className="section-title">1 · Add an input</div>
           <div className="tiles">
-            {tools.map((t) => (
-              <Tile key={t.key} tile={t} href={t.key === "search" ? "/search" : `/pick?feature=${t.key}`} />
+            {inputs.map((t) => (
+              <Tile key={t.key} tile={t} href={`/new?mode=${t.key}`} />
             ))}
           </div>
-        </section>
+        </>
+      )}
+
+      <div className="section-title">{canManage ? "2 · Make something from it" : "What do you want to do?"}</div>
+      <div className="tiles">
+        {tools.map((t) => (
+          <Tile key={t.key} tile={t} href={t.key === "search" ? "/search" : `/pick?feature=${t.key}`} />
+        ))}
       </div>
 
       {admin.length > 0 && (
